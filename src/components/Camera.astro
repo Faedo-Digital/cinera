@@ -268,20 +268,21 @@ const isHero = mode === "hero";
     const isTypeSupportedProbe = window.MediaSource?.isTypeSupported?.bind(
       window.MediaSource,
     );
-    const hdDisponible =
-      !isHero &&
-      browserSupportsHevc({
-        isTypeSupported: isTypeSupportedProbe,
-        canPlayType: video.canPlayType.bind(video),
-        userAgent: navigator.userAgent,
-      });
+    const hdDisponible = browserSupportsHevc({
+      isTypeSupported: isTypeSupportedProbe,
+      canPlayType: video.canPlayType.bind(video),
+      userAgent: navigator.userAgent,
+    });
+
+    // En hero no hay selector, pero sí queremos que el streaming arranque en HD
+    // cuando el navegador sea compatible.
     let calidadActual: CalidadCamara = isHero
-      ? "sd"
+      ? hdDisponible
+        ? "hd"
+        : "sd"
       : resolveCalidadInicial(hdDisponible, readStoredCalidad());
 
-    let streamUrl = isHero
-      ? CAMERA_STREAM_URL
-      : streamUrlForCalidad(calidadActual);
+    let streamUrl = streamUrlForCalidad(calidadActual);
 
     let sessionId = 0;
     let reintentos = 0;
@@ -412,9 +413,7 @@ const isHero = mode === "hero";
       );
       const nativeHls =
         video.canPlayType("application/vnd.apple.mpegurl") || "no";
-      const codecsActuales = isHero
-        ? CAMERA_SD_CODECS
-        : codecsForCalidad(calidadActual);
+      const codecsActuales = codecsForCalidad(calidadActual);
       debugInfo.textContent = formatDebugInfo({
         UA: navigator.userAgent,
         MSE: typeof window.MediaSource !== "undefined" ? "si" : "no",
@@ -752,9 +751,7 @@ const isHero = mode === "hero";
       const isTypeSupported = window.MediaSource?.isTypeSupported?.bind(
         window.MediaSource,
       );
-      const codecsActuales = isHero
-        ? CAMERA_SD_CODECS
-        : codecsForCalidad(calidadActual);
+      const codecsActuales = codecsForCalidad(calidadActual);
       playbackPath = choosePlaybackPathForKnownStream({
         hlsJsSupported: Hls.isSupported(),
         nativeHls: !!video.canPlayType("application/vnd.apple.mpegurl"),

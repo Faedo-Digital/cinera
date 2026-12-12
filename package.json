@@ -14,17 +14,17 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/sitemap": "3.7.5",
+    "@astrojs/sitemap": "3.7.7",
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "^7.4.12",
-    "hls.js": "^1.7.4",
-    "sharp": "^0.35.5",
+    "astro": "^7.4.14",
+    "hls.js": "^1.7.5",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
     "@tailwindcss/typography": "^0.5.20",
     "typescript": "^6.0.3",
-    "vitest": "^5.1.1"
+    "vitest": "^5.1.2"
   }
 }

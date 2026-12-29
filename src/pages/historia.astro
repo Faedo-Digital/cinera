@@ -1,13 +1,33 @@
 ---
+import { Image } from "astro:assets";
+import imageIglesia from "@assets/memoria/iglesia.webp";
+import imagePoblado from "@assets/memoria/aerea.webp";
+import imagePozo from "@assets/memoria/pozo.webp";
 import Button from "@/components/Button.astro";
 import Layout from "@components/Layout.astro";
 import Prose from "@components/Prose.astro";
 import SectionHeader from "@components/SectionHeader.astro";
+
+const cronologia = [
+  { year: "1893", hito: "Fundación de la Hullera Vasco-Leonesa" },
+  { year: "1930", hito: "Inauguración del Pozo Ibarra" },
+  { year: "1945", hito: "Inicio de la construcción del poblado minero de Ciñera" },
+  { year: "1951", hito: "Inauguración del Polideportivo Santa Bárbara" },
+  { year: "1955", hito: "Finalización de las primeras 192 viviendas obreras" },
+  { year: "1956", hito: "Inauguración de la iglesia de San Miguel Arcángel" },
+  { year: "1957", hito: "Apertura del economato y del Patronato de la Hullera Vasco-Leonesa" },
+  { year: "1959", hito: "Inauguración del Cine Emilia" },
+  { year: "1960", hito: "Apertura de la Hornaguera y del taller de costura de las Carmelitas Misioneras" },
+  { year: "1961", hito: "Construcción de otras 150 viviendas para trabajadores" },
+  { year: "1962", hito: "Visita de Francisco Franco a Ciñera" },
+  { year: "1963", hito: "Creación de la Fundación Laboral Emilio del Valle" },
+  { year: "1967", hito: "Comienzo de los viajes vacacionales a Perlora" },
+];
 ---
 
 <Layout
   title="Historia · Ciñera"
-  description="La historia de Ciñera: del pueblo rural al auge minero, el Faedo y el patrimonio ferroviario."
+  description="La historia de Ciñera: la construcción del poblado minero, las mujeres del carbón, el Pozo Ibarra, el Faedo y el ferrocarril."
 >
   <section class="container py-12 md:py-16">
     <SectionHeader
@@ -23,26 +43,175 @@ import SectionHeader from "@components/SectionHeader.astro";
         naturaleza como eje de futuro.
       </p>
 
-      <h2>El legado minero: el alma del pueblo</h2>
+      <h2>El nacimiento del poblado minero</h2>
       <p>
-        Ciñera no se entiende sin la <strong>Hullera Vasco-Leonesa</strong>. A
-        finales del siglo XIX y principios del XX, el pueblo pasó de ser un
-        pequeño asentamiento a un núcleo industrial vibrante. El{" "}
-        <strong>Grupo Ciñera</strong> fue uno de los centros de extracción de carbón
-        más importantes de la provincia.
+        La imagen actual de Ciñera es el resultado de una profunda
+        transformación vinculada a la minería del carbón. Aunque la explotación
+        minera en la cuenca del Bernesga se desarrolló desde finales del siglo
+        XIX, fue durante el siglo XX cuando la localidad adquirió la fisonomía
+        urbana que hoy conocemos. El <strong>Grupo Ciñera</strong> fue uno de los
+        centros de extracción de carbón más importantes de la provincia.
       </p>
       <p>
-        La fisonomía del pueblo cambió por completo: se levantaron los
-        <em>cuarteles</em> —viviendas construidas para los mineros y sus familias—,
-        escuelas y equipamientos, creando un urbanismo muy característico de las cuencas
-        mineras leonesas. Ese tejido urbano todavía hoy define el carácter de Ciñera.
+        Tras la Guerra Civil, la demanda de carbón aumentó de forma
+        extraordinaria. La <strong>Hullera Vasco-Leonesa</strong>, principal
+        empresa minera de la comarca, necesitaba atraer y fijar mano de obra.
+        Para lograrlo impulsó la construcción de un auténtico poblado minero
+        destinado a albergar a los trabajadores y sus familias.
+      </p>
+
+      <figure>
+        <Image
+          src={imagePoblado}
+          alt="Vista aérea antigua de Ciñera, con las hileras de viviendas del poblado minero en el valle"
+          class="w-full rounded-xl"
+        />
+        <figcaption>El poblado minero de Ciñera, en el valle.</figcaption>
+      </figure>
+
+      <h2>La construcción del poblado</h2>
+      <p>
+        Las obras comenzaron en <strong>1945</strong> y dieron lugar a un conjunto
+        de casi doscientas viviendas, los <em>cuarteles</em>, que se completó una
+        década después. El proyecto fue diseñado por el arquitecto leonés{" "}
+        <strong>Ramón Cañas del Río</strong>, quien aplicó criterios modernos de
+        planificación urbana inspirados en experiencias europeas de vivienda
+        obrera. Frente al crecimiento espontáneo de muchos núcleos rurales,
+        Ciñera fue concebida como un espacio ordenado, con calles amplias,
+        bloques residenciales y equipamientos colectivos destinados a mejorar las
+        condiciones de vida de la población.
       </p>
       <p>
-        La historia reciente está marcada por el <strong
-          >cierre de las minas</strong
-        >, un proceso doloroso que ha obligado al pueblo a reinventarse. Hoy,
-        ese pasado industrial convive con una apuesta decidida por el turismo de
-        naturaleza.
+        La empresa no solo construyó viviendas. En los años siguientes fueron
+        apareciendo los servicios que configuraron una auténtica comunidad
+        minera: economato, cine, polideportivo, colegio, instalaciones
+        deportivas, talleres y espacios de reunión. La{" "}
+        <strong>iglesia de San Miguel Arcángel</strong>, inaugurada en 1956, se
+        convirtió en uno de los principales referentes arquitectónicos del nuevo
+        núcleo urbano.
+      </p>
+
+      <figure>
+        <Image
+          src={imageIglesia}
+          alt="Torre de la iglesia de Ciñera rodeada de andamios durante su construcción, con nieve en el suelo"
+          class="w-full rounded-xl"
+        />
+        <figcaption>La iglesia de Ciñera durante su construcción.</figcaption>
+      </figure>
+
+      <p>
+        Este modelo respondía a una visión paternalista característica de la
+        minería industrial del siglo XX: la empresa proporcionaba vivienda,
+        servicios y ocio a los trabajadores, al tiempo que fortalecía los
+        vínculos entre la población y la actividad minera. La vida cotidiana de
+        varias generaciones quedó estrechamente ligada al trabajo en las
+        explotaciones y a las instituciones creadas por la Hullera
+        Vasco-Leonesa.
+      </p>
+
+      <h2>Cronología de Ciñera minera</h2>
+      <ol class="not-prose mt-6 mb-10 border-l-2 border-primary-200 space-y-5">
+        {
+          cronologia.map(({ year, hito }) => (
+            <li class="relative pl-6">
+              <span
+                class="absolute -left-[7px] top-2 w-3 h-3 rounded-full bg-primary-700"
+                aria-hidden="true"
+              />
+              <span class="block font-serif text-xl text-prose-heading">
+                {year}
+              </span>
+              <span class="block text-gray-700">{hito}</span>
+            </li>
+          ))
+        }
+      </ol>
+
+      <h2>Las mujeres del carbón</h2>
+      <p>
+        La historia minera de Gordón no puede explicarse únicamente a través de
+        los pozos, las galerías o los hombres que trabajaban en ellos. Durante
+        más de un siglo, las mujeres desempeñaron un papel esencial en la
+        construcción y el funcionamiento de las comunidades mineras.
+      </p>
+
+      <h3>Más allá del pozo</h3>
+      <p>
+        Desde finales del siglo XIX, en distintas cuencas carboneras, las mujeres
+        trabajaron en la selección, el lavado y el transporte del carbón, además
+        de otras tareas auxiliares. Con el tiempo, las transformaciones
+        legislativas y laborales redujeron su presencia en determinados trabajos
+        y contribuyeron a invisibilizar una parte importante de su aportación al
+        sector.
+      </p>
+      <p>
+        En Gordón, el crecimiento de la minería generó nuevas oportunidades
+        fuera del pozo. Muchas mujeres trabajaron en economatos, oficinas,
+        escuelas, comedores, residencias, servicios sanitarios, talleres y
+        labores de mantenimiento vinculadas a la Hullera Vasco-Leonesa. Al mismo
+        tiempo, sostuvieron una amplia red de pequeños comercios, alojamientos y
+        actividades de abastecimiento que hicieron posible la vida cotidiana de
+        los pueblos mineros.
+      </p>
+
+      <h3>Mujeres que sostenían la comunidad</h3>
+      <p>
+        Su papel fue especialmente importante en localidades como Ciñera y Santa
+        Lucía, donde la empresa promovió viviendas, centros educativos, espacios
+        asistenciales y equipamientos sociales. Economatos, patronatos, talleres
+        y actividades culturales formaron parte de una red comunitaria en la que
+        las mujeres desempeñaron funciones esenciales de trabajo, organización y
+        cuidado.
+      </p>
+
+      <h3>Protagonistas de la transformación social</h3>
+      <p>
+        A medida que avanzó el siglo XX, las mujeres se incorporaron a nuevos
+        ámbitos profesionales y participaron activamente en asociaciones,
+        movimientos vecinales y movilizaciones en defensa del empleo y del futuro
+        de sus pueblos. Durante la crisis minera de finales del siglo XX y
+        comienzos del XXI, las llamadas <strong>Mujeres del Carbón</strong> se
+        convirtieron en una voz propia dentro de la defensa de las comarcas
+        mineras.
+      </p>
+      <p>
+        Hoy su memoria forma parte inseparable del patrimonio de Gordón.
+        Reconocer su historia significa comprender que la minería fue mucho más
+        que una actividad extractiva: fue una forma de vida construida también
+        gracias al esfuerzo, la iniciativa y la capacidad de organización de
+        generaciones de mujeres.
+      </p>
+
+      <h2>El legado de la minería</h2>
+      <p>
+        El crecimiento de Ciñera estuvo íntimamente relacionado con el desarrollo
+        del cercano <strong>Pozo Ibarra</strong>, una de las instalaciones mineras
+        más importantes de la provincia de León y hoy uno de los símbolos
+        patrimoniales de la localidad. Durante décadas, el sonido de las sirenas,
+        la llegada y salida de los relevos de mineros y la intensa actividad
+        industrial marcaron el ritmo diario del pueblo.
+      </p>
+
+      <figure>
+        <Image
+          src={imagePozo}
+          alt="Grupo de hombres posando ante el castillete del Pozo Ibarra en su inauguración"
+          class="w-full rounded-xl"
+        />
+        <figcaption>Inauguración del Pozo Ibarra, en 1930.</figcaption>
+      </figure>
+
+      <p>
+        El <strong>cierre de las minas</strong> fue un proceso doloroso que obligó
+        al pueblo a reinventarse. Pero su legado continúa presente en el
+        urbanismo de Ciñera: las viviendas, los equipamientos y la propia
+        organización del espacio son un valioso testimonio de la historia
+        industrial de la montaña leonesa. Hoy, ese pasado convive con una apuesta
+        decidida por el turismo de naturaleza.
+      </p>
+      <p>
+        <a href="/memoria">Descubre más fotografías antiguas en la Memoria de Ciñera</a>.
       </p>
 
       <h2>El Faedo: historia viva y natural</h2>
@@ -50,7 +219,7 @@ import SectionHeader from "@components/SectionHeader.astro";
         El <strong>Faedo de Ciñera</strong> no es solo un bosque: es un símbolo. Fue
         reconocido como el <strong
           >Bosque mejor cuidado de España en 2007</strong
-        >
+        >{" "}
         y concentra una de las hayedas más singulares de la Península. Su árbol más
         emblemático es <strong>Fagus</strong>, un haya centenaria de
         aproximadamente 500 años de antigüedad.
@@ -90,6 +259,12 @@ import SectionHeader from "@components/SectionHeader.astro";
         La llegada del tren fue el motor que permitió sacar el carbón hacia las
         acerías, conectando este pueblo de montaña con el resto de España y
         convirtiéndolo en pieza clave de la industria nacional.
+      </p>
+
+      <p class="text-sm border-t border-slate-200 pt-6 mt-12">
+        Los apartados sobre el poblado minero, las mujeres del carbón y la
+        cronología están adaptados de los paneles informativos instalados en
+        el municipio de La Pola de Gordón.
       </p>
     </Prose>
   </section>

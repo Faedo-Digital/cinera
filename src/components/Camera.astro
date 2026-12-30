@@ -76,6 +76,7 @@ const isHero = mode === "hero";
         playsinline
         muted
         loop
+        preload="none"
         aria-label="Vídeo de Ciñera"
       >
         <source src={heroFallbackVideo} type="video/mp4" />
@@ -204,6 +205,7 @@ const isHero = mode === "hero";
     mseSupportsCodecs,
     nativeSupportsCodecs,
     nextRetryDelayMs,
+    prefiereAhorroDatos,
     readStoredCalidad,
     resolveCalidadInicial,
     shouldRetryError,
@@ -274,13 +276,20 @@ const isHero = mode === "hero";
       userAgent: navigator.userAgent,
     });
 
-    // En hero no hay selector, pero sí queremos que el streaming arranque en HD
-    // cuando el navegador sea compatible.
+    const conexion = (
+      navigator as Navigator & {
+        connection?: { saveData?: boolean; type?: string };
+      }
+    ).connection;
+
+    // En hero siempre SD: es un fondo sin selector y el 4K gasta ~48 MB/min.
     let calidadActual: CalidadCamara = isHero
-      ? hdDisponible
-        ? "hd"
-        : "sd"
-      : resolveCalidadInicial(hdDisponible, readStoredCalidad());
+      ? "sd"
+      : resolveCalidadInicial(
+          hdDisponible,
+          readStoredCalidad(),
+          prefiereAhorroDatos(conexion),
+        );
 
     let streamUrl = streamUrlForCalidad(calidadActual);
 
@@ -299,6 +308,8 @@ const isHero = mode === "hero";
     let ultimoError: ErrorCamaraTipo = "unknown";
     let ultimaCausa = "";
     let destroyed = false;
+    let enPantalla = true;
+    let enPausa = false;
 
     const params = new URLSearchParams(window.location.search);
     const debugEnabled = params.get("debugCam") === "1";
@@ -524,6 +535,51 @@ const isHero = mode === "hero";
       });
     }
 
+    function reanudarVideo() {
+      if (hls) {
+        // Tras la pausa, el buffer es antiguo: saltamos de nuevo al directo.
+        const instancia = hls;
+        instancia.once(Hls.Events.LEVEL_UPDATED, () => {
+          if (hls === instancia && instancia.liveSyncPosition != null) {
+            video.currentTime = instancia.liveSyncPosition;
+          }
+        });
+        instancia.startLoad(-1);
+      } else if (video.seekable.length > 0) {
+        video.currentTime = video.seekable.end(video.seekable.length - 1);
+      }
+      video.play().catch(() => {});
+    }
+
+    /** Deja de descargar vídeo si no se ve (fuera de pantalla u otra pestaña). */
+    function sincronizarVisibilidad() {
+      if (destroyed) return;
+      const visible =
+        (enPantalla && !document.hidden) ||
+        document.pictureInPictureElement === video;
+
+      if (estadoActual === "fallback") {
+        if (visible) elFallback?.play().catch(() => {});
+        else elFallback?.pause();
+        return;
+      }
+      if (estadoActual !== "video" || visible === !enPausa) return;
+
+      enPausa = !visible;
+      logDebug(visible ? "visible: reanudando" : "no visible: en pausa");
+      if (visible) {
+        reanudarVideo();
+      } else {
+        video.pause();
+        hls?.stopLoad();
+      }
+    }
+
+    const observador = new IntersectionObserver((entries) => {
+      enPantalla = entries[entries.length - 1].isIntersecting;
+      sincronizarVisibilidad();
+    });
+
     function mostrar(estado: EstadoUi) {
       estadoActual = estado;
       elCargando?.classList.toggle("oculto", estado !== "cargando");
@@ -535,10 +591,6 @@ const isHero = mode === "hero";
       btnFullscreen?.classList.toggle("oculto", estado !== "video");
       syncCalidadUi();
 
-      if (estado === "fallback" && elFallback) {
-        elFallback.play().catch(() => {});
-      }
-
       if (estado !== "video") {
         if (fullscreenElementActual()) {
           salirFullscreen().catch(() => {});
@@ -549,6 +601,7 @@ const isHero = mode === "hero";
       emitEstado(estado);
       logDebug(`estado UI -> ${estado}`);
       renderInfo();
+      sincronizarVisibilidad();
     }
 
     function cancelarTimeoutCarga() {
@@ -733,6 +786,7 @@ const isHero = mode === "hero";
       if (destroyed) return;
       destruirHls();
       resetVideoElement();
+      enPausa = false;
 
       sessionId += 1;
       const session = sessionId;
@@ -864,6 +918,9 @@ const isHero = mode === "hero";
       syncUiFullscreen as EventListener,
     );
 
+    document.addEventListener("visibilitychange", sincronizarVisibilidad);
+    observador.observe(wrapper);
+
     renderInfo("esperando inicio");
 
     if (deferred) {
@@ -899,6 +956,11 @@ const isHero = mode === "hero";
         destroyed = true;
         sessionId += 1;
         logDebug("destroy controller");
+        observador.disconnect();
+        document.removeEventListener(
+          "visibilitychange",
+          sincronizarVisibilidad,
+        );
         destruirHls();
         resetVideoElement();
 

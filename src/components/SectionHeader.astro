@@ -5,12 +5,15 @@ interface Props {
   icon?: string;
   bgColor?: string;
   textColor?: string;
+  /** `h1` cuando es el título de la página. */
+  as?: "h1" | "h2";
 }
 
 const {
   title,
   description,
   icon,
+  as: Titulo = "h2",
 } = Astro.props;
 ---
 
@@ -20,7 +23,7 @@ const {
       <path d={icon}></path>
     </svg>
   </div>}
-  <h2 class="text-3xl mb-2 text-emerald-800 text-balance">{title}</h2>
+  <Titulo class="text-3xl! mb-2 text-emerald-800 text-balance">{title}</Titulo>
   <p class="text-balance text-emerald-800 font-medium leading-6">
     {description}
   </p>

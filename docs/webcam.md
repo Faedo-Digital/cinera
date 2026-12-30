@@ -56,6 +56,12 @@ Implicaciones:
 - Telemetría Umami: `cam_ready`, `cam_error`, `cam_fallback`, `cam_unsupported`.
 - Debug: `/directo?debugCam=1` (códec MSE/nativo, path, tiempos, log).
 
+## Consumo de datos
+
+- **Portada**: siempre SD (`cam`, ~0,16 Mbps). El HD (`cam-hd`, ~6,3 Mbps) gasta unos 48 MB/min.
+- **`/directo`**: HD por defecto si el navegador lo soporta. Con ahorro de datos o red móvil arranca en SD (solo en navegadores que exponen `navigator.connection`; Safari no). La elección manual manda.
+- Fuera de pantalla o con la pestaña oculta, el vídeo se pausa y deja de descargar. Al volver, salta al directo.
+
 ## Limitación que el frontend no puede resolver
 
 Hace falta una **salida HLS adaptativa** en el servidor de vídeo, por ejemplo:

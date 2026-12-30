@@ -118,8 +118,8 @@ const navItems: { href: string; label: string }[] = [
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
-    <link rel="icon" href="/bandera.webp" type="image/webp" />
-    <link rel="apple-touch-icon" href="/bandera.webp" />
+    <link rel="icon" href="/favicon-96x96.png" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="apple-mobile-web-app-title" content="Ciñera" />
     <link rel="manifest" href="/site.webmanifest" />
 
@@ -264,7 +264,7 @@ const navItems: { href: string; label: string }[] = [
         class="container py-8 text-sm flex flex-col gap-2 md:flex-row md:items-center md:justify-between"
       >
         <p class="text-center md:text-left">
-          &copy; {new Date().getFullYear()}
+          &copy; {new Date().getFullYear()}{" "}
           {SITE_NAME} · Proyecto informativo sin ánimo de lucro.
         </p>
         {

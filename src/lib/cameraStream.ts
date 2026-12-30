@@ -236,14 +236,25 @@ export function browserSupportsHevc(input: {
   return mseSupportsCodecs(CAMERA_HD_CODECS, input.isTypeSupported);
 }
 
-/** HD por defecto cuando el navegador lo soporta; la preferencia guardada manda. */
+/** Conexión móvil o ahorro de datos (solo la exponen algunos navegadores). */
+export function prefiereAhorroDatos(
+  connection: { saveData?: boolean; type?: string } | undefined,
+): boolean {
+  return connection?.saveData === true || connection?.type === "cellular";
+}
+
+/**
+ * HD por defecto cuando el navegador lo soporta, salvo con datos limitados
+ * (HD ronda los 48 MB/min); la preferencia guardada manda.
+ */
 export function resolveCalidadInicial(
   hdSupported: boolean,
   stored: CalidadCamara | null,
+  ahorroDatos = false,
 ): CalidadCamara {
   if (!hdSupported) return "sd";
-  if (stored === "sd") return "sd";
-  return "hd";
+  if (stored) return stored;
+  return ahorroDatos ? "sd" : "hd";
 }
 
 export function choosePlaybackPathForKnownStream(input: {

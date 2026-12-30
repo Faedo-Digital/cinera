@@ -46,6 +46,7 @@ const waUrl = `https://wa.me/${WA_NUMBER}?text=${WA_MSG}`;
 >
   <section class="container py-12 md:py-16">
     <SectionHeader
+      as="h1"
       title="Memoria de Ciñera"
       description="Un archivo vivo de fotografías históricas. Cada imagen es un fragmento de lo que fuimos. Ayúdanos a completarlo."
     />
@@ -111,7 +112,7 @@ const waUrl = `https://wa.me/${WA_NUMBER}?text=${WA_MSG}`;
                 <!-- Meta -->
                 <div class="md:w-1/2 flex flex-col justify-center py-2">
                   {(foto.data.year || foto.data.lugar) && (
-                    <p class="text-xs text-slate-400 italic mb-1">
+                    <p class="text-xs text-slate-600 italic mb-1">
                       {foto.data.year && <span>{foto.data.year}</span>}
                       {foto.data.year && foto.data.lugar && <span> · </span>}
                       {foto.data.lugar && <span>{foto.data.lugar}</span>}
@@ -138,7 +139,7 @@ const waUrl = `https://wa.me/${WA_NUMBER}?text=${WA_MSG}`;
                   {foto.data.tags.length > 0 && (
                     <div class="flex flex-wrap gap-1 mb-3">
                       {foto.data.tags.map((tag) => (
-                        <span class="text-[10px] px-2 py-0.5 border border-slate-200 text-slate-400 italic">
+                        <span class="text-[10px] px-2 py-0.5 border border-slate-200 text-slate-600 italic">
                           {tag}
                         </span>
                       ))}
@@ -151,14 +152,14 @@ const waUrl = `https://wa.me/${WA_NUMBER}?text=${WA_MSG}`;
                         class="inline-block w-2 h-2 rounded-full border border-dashed border-slate-400"
                         aria-hidden="true"
                       ></span>
-                      <span class="text-[11px] text-slate-400 italic">
+                      <span class="text-[11px] text-slate-600 italic">
                         Pendiente de identificar
                       </span>
                     </div>
                   )}
 
                   {foto.data.aportadaPor && (
-                    <p class="text-[10px] text-slate-300 mt-2">
+                    <p class="text-[10px] text-slate-600 mt-2">
                       Foto aportada por {foto.data.aportadaPor}
                     </p>
                   )}
@@ -225,7 +226,7 @@ const waUrl = `https://wa.me/${WA_NUMBER}?text=${WA_MSG}`;
 
     <!-- CTA WhatsApp -->
     <div class="max-w-xl mx-auto mt-8 border border-slate-200 p-8 text-center">
-      <p class="text-xs tracking-widest uppercase text-slate-400 mb-3">
+      <p class="text-xs tracking-widest uppercase text-slate-600 mb-3">
         ¿Reconoces alguna foto?
       </p>
       <p class="text-slate-600 text-sm leading-relaxed mb-6">
@@ -254,104 +255,121 @@ const waUrl = `https://wa.me/${WA_NUMBER}?text=${WA_MSG}`;
   </section>
 
   <script>
-    const overlay = document.getElementById("memoria-modal-overlay") as
-      | HTMLDivElement
-      | null;
-    const modalImg = document.getElementById("memoria-modal-img") as
-      | HTMLImageElement
-      | null;
-    const titleEl = document.getElementById("memoria-modal-title") as
-      | HTMLParagraphElement
-      | null;
-    const descEl = document.getElementById("memoria-modal-description") as
-      | HTMLParagraphElement
-      | null;
-    const yearEl = document.getElementById("memoria-modal-year") as
-      | HTMLParagraphElement
-      | null;
-    const enlaceWrap = document.getElementById("memoria-modal-enlace-wrap") as
-      | HTMLParagraphElement
-      | null;
-    const enlaceEl = document.getElementById("memoria-modal-enlace") as
-      | HTMLAnchorElement
-      | null;
-    const closeBtn = document.getElementById("memoria-modal-close") as
-      | HTMLButtonElement
-      | null;
+    // Con ClientRouter el módulo solo se ejecuta una vez: hay que volver a montar.
+    function mountMemoria() {
+      const overlay = document.getElementById("memoria-modal-overlay") as
+        | HTMLDivElement
+        | null;
+      const modalImg = document.getElementById("memoria-modal-img") as
+        | HTMLImageElement
+        | null;
+      const titleEl = document.getElementById("memoria-modal-title") as
+        | HTMLParagraphElement
+        | null;
+      const descEl = document.getElementById("memoria-modal-description") as
+        | HTMLParagraphElement
+        | null;
+      const yearEl = document.getElementById("memoria-modal-year") as
+        | HTMLParagraphElement
+        | null;
+      const enlaceWrap = document.getElementById("memoria-modal-enlace-wrap") as
+        | HTMLParagraphElement
+        | null;
+      const enlaceEl = document.getElementById("memoria-modal-enlace") as
+        | HTMLAnchorElement
+        | null;
+      const closeBtn = document.getElementById("memoria-modal-close") as
+        | HTMLButtonElement
+        | null;
 
-    let lastTrigger: HTMLButtonElement | null = null;
+      if (!overlay || overlay.dataset.iniciado) return;
+      overlay.dataset.iniciado = "1";
+      const limpieza = new AbortController();
 
-    function openModal(trigger: HTMLButtonElement) {
-      lastTrigger = trigger;
+      let lastTrigger: HTMLButtonElement | null = null;
 
-      const dataAlt = trigger.getAttribute("data-memoria-alt") || "";
-      const dataDescripcion = trigger.getAttribute("data-memoria-descripcion") || "";
-      const dataYear = trigger.getAttribute("data-memoria-year") || "";
-      const dataEnlaceUrl = trigger.getAttribute("data-memoria-enlace-url") || "";
-      const dataEnlaceTexto =
-        trigger.getAttribute("data-memoria-enlace-texto") ||
-        "Más sobre el patrimonio minero";
+      function openModal(trigger: HTMLButtonElement) {
+        lastTrigger = trigger;
 
-      const thumbImg = trigger.querySelector("img") as HTMLImageElement | null;
-      const src = thumbImg?.getAttribute("src") || "";
-      const srcset = thumbImg?.getAttribute("srcset") || "";
+        const dataAlt = trigger.getAttribute("data-memoria-alt") || "";
+        const dataDescripcion = trigger.getAttribute("data-memoria-descripcion") || "";
+        const dataYear = trigger.getAttribute("data-memoria-year") || "";
+        const dataEnlaceUrl = trigger.getAttribute("data-memoria-enlace-url") || "";
+        const dataEnlaceTexto =
+          trigger.getAttribute("data-memoria-enlace-texto") ||
+          "Más sobre el patrimonio minero";
 
-      if (!overlay || !modalImg) return;
+        const thumbImg = trigger.querySelector("img") as HTMLImageElement | null;
+        const src = thumbImg?.getAttribute("src") || "";
+        const srcset = thumbImg?.getAttribute("srcset") || "";
 
-      if (overlay.classList.contains("hidden")) {
-        overlay.classList.remove("hidden");
-      }
-      if (!overlay.classList.contains("flex")) {
-        overlay.classList.add("flex");
-      }
+        if (!overlay || !modalImg) return;
 
-      modalImg.alt = dataAlt;
-      if (srcset) modalImg.setAttribute("srcset", srcset);
-      if (src) modalImg.src = src;
-
-      if (titleEl) titleEl.textContent = dataAlt;
-      if (descEl) descEl.textContent = dataDescripcion;
-      if (yearEl) yearEl.textContent = dataYear ? dataYear : "";
-
-      if (enlaceWrap && enlaceEl) {
-        if (dataEnlaceUrl) {
-          enlaceEl.href = dataEnlaceUrl;
-          enlaceEl.textContent = dataEnlaceTexto;
-          enlaceWrap.classList.remove("hidden");
-        } else {
-          enlaceEl.removeAttribute("href");
-          enlaceEl.textContent = "";
-          enlaceWrap.classList.add("hidden");
+        if (overlay.classList.contains("hidden")) {
+          overlay.classList.remove("hidden");
         }
+        if (!overlay.classList.contains("flex")) {
+          overlay.classList.add("flex");
+        }
+
+        modalImg.alt = dataAlt;
+        if (srcset) modalImg.setAttribute("srcset", srcset);
+        if (src) modalImg.src = src;
+
+        if (titleEl) titleEl.textContent = dataAlt;
+        if (descEl) descEl.textContent = dataDescripcion;
+        if (yearEl) yearEl.textContent = dataYear ? dataYear : "";
+
+        if (enlaceWrap && enlaceEl) {
+          if (dataEnlaceUrl) {
+            enlaceEl.href = dataEnlaceUrl;
+            enlaceEl.textContent = dataEnlaceTexto;
+            enlaceWrap.classList.remove("hidden");
+          } else {
+            enlaceEl.removeAttribute("href");
+            enlaceEl.textContent = "";
+            enlaceWrap.classList.add("hidden");
+          }
+        }
+
+        document.body.style.overflow = "hidden";
+        closeBtn?.focus();
       }
 
-      document.body.style.overflow = "hidden";
-      closeBtn?.focus();
-    }
-
-    function closeModal() {
-      if (overlay) {
-        overlay.classList.add("hidden");
-        overlay.classList.remove("flex");
+      function closeModal() {
+        if (overlay) {
+          overlay.classList.add("hidden");
+          overlay.classList.remove("flex");
+        }
+        document.body.style.overflow = "";
+        lastTrigger?.focus?.();
       }
-      document.body.style.overflow = "";
-      lastTrigger?.focus?.();
-    }
 
-    document
-      .querySelectorAll("[data-memoria-modal-trigger]")
-      .forEach((trigger) => {
-        const btn = trigger as HTMLButtonElement;
-        btn.addEventListener("click", () => openModal(btn));
+      document
+        .querySelectorAll("[data-memoria-modal-trigger]")
+        .forEach((trigger) => {
+          const btn = trigger as HTMLButtonElement;
+          btn.addEventListener("click", () => openModal(btn));
+        });
+
+      overlay?.addEventListener("click", (event) => {
+        if (event.target === overlay) closeModal();
       });
 
-    overlay?.addEventListener("click", (event) => {
-      if (event.target === overlay) closeModal();
-    });
+      closeBtn?.addEventListener("click", closeModal);
+      window.addEventListener(
+        "keydown",
+        (event) => {
+          if (event.key === "Escape") closeModal();
+        },
+        { signal: limpieza.signal },
+      );
+      document.addEventListener("astro:before-swap", () => limpieza.abort(), {
+        once: true,
+      });
+    }
 
-    closeBtn?.addEventListener("click", closeModal);
-    window.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") closeModal();
-    });
+    document.addEventListener("astro:page-load", mountMemoria);
+    mountMemoria();
   </script>
 </Layout>

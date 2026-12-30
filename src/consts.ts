@@ -4,7 +4,7 @@ export const SITE_DESCRIPTION =
   "Ciñera, sólo hay una. Descubre un pueblo que mantiene su esencia original.";
 export const SITE_NAME = "Ciñera";
 export const SITE_LOCALE = "es-ES";
-export const SITE_IMAGE = "/web-app-manifest-512x512.png";
+export const SITE_IMAGE = "/og-image.jpg";
 export const SITE_LOGO = "/bandera.svg";
 
 /** Centro aproximado del núcleo (42°53′N 5°22′O) — ajústalo si necesitas más precisión */

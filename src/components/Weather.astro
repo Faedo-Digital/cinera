@@ -29,7 +29,8 @@
 
   async function run() {
     const root = document.getElementById("weather-root");
-    if (!root) return;
+    if (!root || root.dataset.iniciado) return;
+    root.dataset.iniciado = "1";
 
     try {
       const res = await fetch(OPEN_METEO_CARD_URL);
@@ -72,5 +73,7 @@
     }
   }
 
+  // Con ClientRouter el módulo solo se ejecuta una vez: hay que volver a montar.
+  document.addEventListener("astro:page-load", run);
   run();
 </script>

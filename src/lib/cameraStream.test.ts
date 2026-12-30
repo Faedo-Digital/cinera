@@ -13,6 +13,7 @@ import {
   isHevcCodec,
   parseMasterPlaylistCodecs,
   readStoredCalidad,
+  prefiereAhorroDatos,
   resolveCalidadInicial,
   shouldRetryError,
   splitCodecs,
@@ -58,6 +59,19 @@ describe("calidad / URLs", () => {
     expect(resolveCalidadInicial(true, "sd")).toBe("sd");
     expect(resolveCalidadInicial(false, null)).toBe("sd");
     expect(resolveCalidadInicial(false, "hd")).toBe("sd");
+  });
+
+  it("resolveCalidadInicial evita HD con datos limitados salvo elección manual", () => {
+    expect(resolveCalidadInicial(true, null, true)).toBe("sd");
+    expect(resolveCalidadInicial(true, "hd", true)).toBe("hd");
+    expect(resolveCalidadInicial(false, "hd", true)).toBe("sd");
+  });
+
+  it("prefiereAhorroDatos detecta ahorro de datos y red móvil", () => {
+    expect(prefiereAhorroDatos(undefined)).toBe(false);
+    expect(prefiereAhorroDatos({ saveData: false, type: "wifi" })).toBe(false);
+    expect(prefiereAhorroDatos({ saveData: true })).toBe(true);
+    expect(prefiereAhorroDatos({ type: "cellular" })).toBe(true);
   });
 
   it("localStorage guarda y lee calidad", () => {
